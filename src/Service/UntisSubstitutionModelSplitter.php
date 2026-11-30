@@ -106,10 +106,12 @@ class UntisSubstitutionModelSplitter
             $row->setSubject($model->getPlannedSubject());
             $row->setSubjectComment($model->getPlannedSubjectComment());
             $row->setTeacher($model->getPlannedTeacher());
+            $row->setUpdatedTeacher($model->getUpdatedTeacher());
             $row->setClasses($model->getClasses());
             $row->setRoom($model->getPlannedRoom());
             $teacherName = strtoupper($model->getUpdatedTeacher());
-            $row->setReason($model->getAbsenceReason()?: ($isSubstituted ? "Ausfall (vertr. d. $teacherName)" : ""));
+            $row->setReason($model->getAbsenceReason()?: ($isSubstituted ? "Ausfall" : ""));
+            $row->setUpdatedTeacher($teacherName);
             $row->setMessage($model->getMessage());
             $row->setBits($model->getBits());
             $row->setType($model->getType());
@@ -138,7 +140,8 @@ class UntisSubstitutionModelSplitter
             $row->setRoom($model->getUpdatedRoom() ?: $model->getPlannedRoom());
             $reason = $model->getAbsenceReason() ? " ({$model->getAbsenceReason()})" : "";
             $teacherName = strtoupper($model->getPlannedTeacher());
-            $row->setReason("Vertr. f. {$teacherName}$reason");
+            $row->setReason("Vertretung ($reason)");
+            $row->setUpdatedTeacher($teacherName);
             $row->setMessage($model->getMessage());
             $row->setBits($model->getBits());
             $row->setType($model->getType());

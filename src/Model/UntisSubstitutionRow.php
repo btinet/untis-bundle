@@ -13,6 +13,7 @@ class UntisSubstitutionRow
     private ?string $subject = null;
     private ?string $subjectComment = null;
     private ?string $teacher = null;
+    private ?string $updatedTeacher = null;
     private ?array $classes = null;
     private ?string $room = null;
     private ?string $reason = null;
@@ -86,6 +87,17 @@ class UntisSubstitutionRow
     public function setTeacher(?string $teacher): UntisSubstitutionRow
     {
         $this->teacher = $teacher;
+        return $this;
+    }
+
+    public function getUpdatedTeacher(): ?string
+    {
+        return $this->updatedTeacher;
+    }
+
+    public function setUpdatedTeacher(?string $updatedTeacher): UntisSubstitutionRow
+    {
+        $this->updatedTeacher = $updatedTeacher;
         return $this;
     }
 
